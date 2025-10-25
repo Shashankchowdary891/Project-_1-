@@ -1,0 +1,36 @@
+pip install flask 
+
+from flask import Flask, render_template
+
+# Step 1: Create a Flask app
+app = Flask(__name__)
+
+# Step 2: Define a route (URL path)
+@app.route('/')
+def home():
+    return render_template('index.html')  # Display a web page
+
+# Step 3: Run the app
+if __name__ == '__main__':
+    app.run(debug=True)
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Web App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Welcome to My Python Web Application!</h1>
+    <p>This is a basic Flask app.</p>
+</body>
+</html>
+
+body {
+    background-color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+h1 {
+    color: #2c3e50;
+}
